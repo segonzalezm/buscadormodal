@@ -1,0 +1,67 @@
+<div class="modal-overlay" [class.open]="isOpen()" (click)="handleOverlayClick()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="search-header">
+      <svg class="search-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <input
+        type="text"
+        class="search-input"
+        [placeholder]="placeholder()"
+        [(ngModel)]="searchValue"
+        (keyup.enter)="search()"
+        aria-label="Campo de busqueda"
+        autofocus
+      />
+      <button class="close-btn" (click)="close()" aria-label="Cerrar modal" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="categories">
+      @for (category of categories; track category.id) {
+        <button
+          class="category-btn"
+          [class.active]="selectedCategory() === category.id"
+          (click)="selectCategory(category.id)"
+          type="button"
+        >
+          <span class="category-icon" [innerHTML]="category.icon"></span>
+          <span class="category-label">{{ category.label }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="filters-section">
+      <button class="filters-toggle" (click)="toggleFilters()" type="button">
+        <svg class="filter-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M3 4H21M3 12H21M3 20H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="filters-text">
+          Filtros Avanzados ({{ selectedCategory() === 'web' ? 'Contenido Web' : 'Todos' }})
+          <span class="filters-count">3 filtros disponibles</span>
+        </span>
+        <svg class="dropdown-icon" [class.rotated]="filtersExpanded()" width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      @if (filtersExpanded()) {
+        <div class="filters-content">
+          <p>Contenido de filtros avanzados aqui...</p>
+        </div>
+      }
+    </div>
+
+    <div class="search-footer">
+      <button class="btn-search" (click)="search()" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        BUSCAR
+      </button>
+    </div>
+  </div>
+</div>

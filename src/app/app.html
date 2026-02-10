@@ -1,0 +1,55 @@
+<!-- Modal de Búsqueda -->
+
+<div class="container">
+  <h1>Modal</h1>
+
+  <button class="btn-open" (click)="openModal()">
+    Abrir Buscador
+  </button>
+
+  <app-search-modal
+    [isOpen]="isModalOpen()"
+    placeholder="Buscador CGR"
+    (onClose)="isModalOpen.set(false)"
+    (onSearch)="handleSearch($event)"
+  />
+</div>
+
+<style>
+  .container {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    color: #333;
+    margin-bottom: 30px;
+  }
+
+  .btn-open {
+    padding: 12px 24px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+  }
+
+  .btn-open:hover {
+    background-color: #45a049;
+  }
+
+  .selected-item {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #e8f5e9;
+    border-left: 4px solid #4CAF50;
+    border-radius: 4px;
+    color: #333;
+  }
+</style>
+
+<router-outlet />
