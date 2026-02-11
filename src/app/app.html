@@ -1,54 +1,127 @@
 <!-- Modal de Búsqueda -->
 
 <div class="container">
-  <h1>Modal</h1>
+  <h1>🧪 Demo - Modos del Componente de Búsqueda</h1>
 
-  <button class="btn-open" (click)="openModal()">
-    Abrir Buscador
-  </button>
+  <!-- MODO 1: MODAL -->
+  <section class="demo-section">
+    <h2>1. Modo Modal</h2>
+    <p>Se abre como overlay con fondo oscuro, puede cerrarse con X o click fuera.</p>
+    <button class="btn-demo" (click)="openModal()">
+      🚀 Abrir Buscador Modal
+    </button>
 
-  <app-search-modal
-    [isOpen]="isModalOpen()"
-    placeholder="Buscador CGR"
-    (onClose)="isModalOpen.set(false)"
-    (onSearch)="handleSearch($event)"
-  />
+    <app-search-modal
+      [isOpen]="isModalOpen()"
+      mode="modal"
+      placeholder="Buscador CGR (Modal)"
+      (onClose)="isModalOpen.set(false)"
+      (onSearch)="handleSearch($event)"
+    />
+  </section>
+
+  <hr>
+
+  <!-- MODO 2: EMBEDDED -->
+  <section class="demo-section">
+    <h2>2. Modo Embedded (Integrado como sección)</h2>
+    <p>Se muestra como una sección de la página con ancho limitado y sombra suave.</p>
+    <button class="btn-demo" (click)="showEmbedded.set(!showEmbedded())">
+      {{ showEmbedded() ? '👁️ Ocultar' : '👁️‍🗨️ Mostrar' }} Modo Embedded
+    </button>
+
+    @if (showEmbedded()) {
+      <div style="margin-top: 20px;">
+        <app-search-modal
+          [isOpen]="true"
+          mode="embedded"
+          placeholder="Buscador CGR (Embedded)"
+          (onSearch)="handleSearch($event)"
+        />
+      </div>
+    }
+  </section>
+
+  <hr>
+
+  <!-- MODO 3: PAGE -->
+  <section class="demo-section">
+    <h2>3. Modo Página Web Normal</h2>
+    <p>Se ajusta responsivamente al ancho de la pantalla, ideal para usar como página completa.</p>
+    <button class="btn-demo" (click)="showPage.set(!showPage())">
+      {{ showPage() ? '👁️ Ocultar' : '👁️‍🗨️ Mostrar' }} Modo Página
+    </button>
+
+    @if (showPage()) {
+      <div style="margin-top: 20px; background: #f9f9f9; padding: 20px; border-radius: 8px;">
+        <app-search-modal
+          [isOpen]="true"
+          mode="page"
+          placeholder="Buscador CGR (Página Web)"
+          (onSearch)="handleSearch($event)"
+        />
+      </div>
+    }
+  </section>
+
 </div>
 
 <style>
   .container {
     padding: 40px 20px;
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
   }
 
   h1 {
-    color: #333;
-    margin-bottom: 30px;
+    color: #1B1F49;
+    margin-bottom: 10px;
+    font-size: 32px;
   }
 
-  .btn-open {
+  h2 {
+    color: #F2567A;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 24px;
+  }
+
+  p {
+    color: #666;
+    margin-bottom: 15px;
+    font-size: 16px;
+  }
+
+  .demo-section {
+    margin-bottom: 40px;
+  }
+
+  hr {
+    border: none;
+    border-top: 2px solid #e5e5e5;
+    margin: 40px 0;
+  }
+
+  .btn-demo {
     padding: 12px 24px;
-    background-color: #4CAF50;
+    background: linear-gradient(135deg, #44B6AA, #F2567A);
     color: white;
     border: none;
-    border-radius: 4px;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 16px;
-    transition: background-color 0.3s;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   }
 
-  .btn-open:hover {
-    background-color: #45a049;
+  .btn-demo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
   }
 
-  .selected-item {
-    margin-top: 20px;
-    padding: 15px;
-    background-color: #e8f5e9;
-    border-left: 4px solid #4CAF50;
-    border-radius: 4px;
-    color: #333;
+  .btn-demo:active {
+    transform: translateY(0);
   }
 </style>
 

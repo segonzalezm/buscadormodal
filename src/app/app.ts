@@ -11,6 +11,8 @@ import { SearchModalComponent } from './components/search-modal/search-modal.com
 export class App {
   protected readonly title = signal('buscadormodal');
   isModalOpen = signal(false);
+  showEmbedded = signal(true);
+  showPage = signal(true);
 
   openModal() {
     this.isModalOpen.set(true);

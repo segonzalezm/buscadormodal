@@ -12,6 +12,7 @@ import { FormsModule } from '@angular/forms';
 export class SearchModalComponent {
   placeholder = input('Buscador CGR');
   isOpen = input(false);
+  mode = input<'modal' | 'embedded' | 'page'>('modal');
 
   onClose = output<void>();
   onSearch = output<string>();
@@ -46,13 +47,17 @@ export class SearchModalComponent {
   }
 
   close() {
-    this.searchValue = '';
-    this.selectedCategory.set('todos');
-    this.filtersExpanded.set(false);
-    this.onClose.emit();
+    if (this.mode() === 'modal') {
+      this.searchValue = '';
+      this.selectedCategory.set('todos');
+      this.filtersExpanded.set(false);
+      this.onClose.emit();
+    }
   }
 
   handleOverlayClick() {
-    this.close();
+    if (this.mode() === 'modal') {
+      this.close();
+    }
   }
 }

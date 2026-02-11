@@ -1,4 +1,4 @@
-<div class="modal-overlay" [class.open]="isOpen()" (click)="handleOverlayClick()">
+<div class="modal-overlay" [class.open]="isOpen()" [class.modal-mode]="mode() === 'modal'" [class.embedded-mode]="mode() === 'embedded'" [class.page-mode]="mode() === 'page'" (click)="handleOverlayClick()">
   <div class="modal-content" (click)="$event.stopPropagation()">
     <div class="search-header">
       <svg class="search-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -13,7 +13,7 @@
         aria-label="Campo de busqueda"
         autofocus
       />
-      <button class="close-btn" (click)="close()" aria-label="Cerrar modal" type="button">
+      <button class="close-btn" (click)="close()" aria-label="Cerrar modal" type="button" *ngIf="mode() === 'modal'">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
           <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
@@ -36,9 +36,7 @@
 
     <div class="filters-section">
       <button class="filters-toggle" (click)="toggleFilters()" type="button">
-        <svg class="filter-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
-          <path d="M3 4H21M3 12H21M3 20H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-        </svg>
+        <i class="material-icons">filter_list</i>
         <span class="filters-text">
           Filtros Avanzados ({{ selectedCategory() === 'web' ? 'Contenido Web' : 'Todos' }})
           <span class="filters-count">3 filtros disponibles</span>
